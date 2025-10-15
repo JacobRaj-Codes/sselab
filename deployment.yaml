@@ -1,0 +1,24 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: news-aggregator-deployment
+  labels:
+    app: news-aggregator
+spec:
+  replicas: 2  # number of pods
+  selector:
+    matchLabels:
+      app: news-aggregator
+  template:
+    metadata:
+      labels:
+        app: news-aggregator
+    spec:
+      containers:
+      - name: news-aggregator-container
+        image: news-aggregator:latest  # your Docker image
+        ports:
+        - containerPort: 3000
+        env:
+        - name: NODE_ENV
+          value: "production"
